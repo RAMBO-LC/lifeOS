@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Life OS</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Life OS home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Life OS</a>
+  <span class="owner">Vault</span>
+  <div class="quick"><button id="open-folder" hidden>Open folder</button>
+    <div class="directory-control"><button id="directory-toggle" aria-expanded="false" aria-controls="directory">Directory</button>
+  <aside id="directory" class="directory" aria-label="Vault directory">
+    <h2>Directory</h2>
+    <h3>Areas</h3><nav id="legend" aria-label="Filter map by area"></nav>
+    <h3>Recently edited</h3><div id="recent"></div>
+    <div class="rail-end"><a id="hermes">Hermes ↗</a><a id="guide">Agent guide ↗</a></div>
+  </aside>
+    </div>
+    <button id="search"><span>Search<span class="desktop-word"> vault</span></span> <kbd>/</kbd></button>
+    <a id="vault"><span class="desktop-word">Open&nbsp;</span>Obsidian ↗</a>
+  </div>
+</header>
+<main>
+
+  <section id="atlas" aria-label="Interactive vault graph">
+    <div class="map-head"><h1 id="map-title">Neural map</h1><div id="counts" class="metadata"></div></div>
+    <div class="map-nav"><div id="views" role="group" aria-label="Map layout"></div>
+      <div class="map-tools"><button id="map-search">Search</button><button id="filter-toggle" aria-expanded="false" aria-controls="filters">Filters</button></div>
+    </div>
+    <div class="filter-anchor"><section id="filters" aria-label="Map filters" hidden>
+      <div class="filter-heading"><h2>Filter map</h2><button id="reset-filters">Clear filters</button></div>
+      <h3>Area</h3><div id="area-menu" class="choices" role="group" aria-label="Area"></div>
+      <h3>Note type</h3><div id="kind" class="choices" role="group" aria-label="Note type"></div>
+    </section></div>
+    <div id="stage"><canvas id="canvas" aria-label="Linked notes in three dimensions. Use Search vault for keyboard selection."></canvas>
+      <div id="tooltip" hidden></div><section id="detail" aria-label="Selected note" hidden></section>
+    </div>
+    <div class="toolbar"><button id="names" aria-pressed="false">Labels</button><button id="motion" aria-pressed="true">Pause</button>
+      <div class="spacer"></div><button id="zoom-out" aria-label="Zoom out">−</button><span id="zoom-level" aria-label="Zoom level">100%</span><button id="zoom-in" aria-label="Zoom in">+</button>
+      <button id="fit">Fit</button><button id="full" aria-label="Toggle full screen" title="Full screen">⛶</button>
+    </div>
+    <div class="map-foot"><span id="map-caption"></span><span id="status" role="status">Reading vault…</span></div>
+  </section>
+  <aside class="desk" aria-label="Today in your vault">
+    <div id="inspection"></div><div class="today-sheet"><h2>Today</h2><div class="desk-date"><span id="date"></span><span id="clock"></span></div>
+    <section><div class="section-head"><h3>Next actions</h3><span id="task-count"></span></div><div id="tasks"></div>
+      <a class="text-link" id="inbox">Open inbox ↗</a></section>
+    <section><div class="section-head"><h3>Routines</h3></div><div id="routines"></div></section>
+    <section class="health"><div class="section-head"><h3>Link check</h3></div><div id="health"></div></section></div>
+  </aside>
+</main>
+<dialog id="finder" aria-label="Search vault"><div class="search-row"><input id="query" type="search" placeholder="Find a note, skill or routine…" aria-label="Search notes"><button id="close-search">Close</button></div><div id="matches"></div></dialog>
+<script src="/network.js"></script><script src="/map.js"></script><script src="/app.js"></script></body></html>
