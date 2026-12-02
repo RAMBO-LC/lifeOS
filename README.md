@@ -6,7 +6,7 @@ Life OS maps an Obsidian vault into six interactive views and shows open actions
 
 1. Download the macOS arm64 ZIP from Releases, extract it, and move **Life OS.app** into Applications. Version 0.0.1 is an ad-hoc signed Apple Silicon build. macOS may ask you to approve it under **System Settings → Privacy & Security** on first launch.
 2. Choose an existing Obsidian vault, or choose a new empty folder to initialize a personal vault. Use **File → Open Folder…** or **⌘O** to switch. The app remembers the last folder on this Mac. Open the same folder as a vault in Obsidian to use the note links.
-3. A newly initialized vault contains Home, Inbox, Priorities, area signposts, daily templates, routines and an AGENTS.md for Hermes. The app writes a daily brief and map check to Runs once per Kolkata day while a managed vault is open. Existing folders opened without the Life OS marker are browsed read-only.
+3. A newly initialized vault contains Home, Inbox, Priorities, area signposts, daily templates, routines and an AGENTS.md for Hermes. The app writes a daily brief and map check to Runs once per Kolkata day while a managed vault is open. Existing folders opened without the Life OS marker are browsed read-only. The map skips nested Git projects, other Obsidian vaults, hidden agent directories and dependency folders.
 
 ## Hermes
 

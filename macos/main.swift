@@ -77,6 +77,11 @@ final class LifeOS: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKScr
             var child: Process?
             do {
                 let entries = try FileManager.default.contentsOfDirectory(atPath: folder.path)
+                let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
+                if (folder.path == documents?.path || folder.path == FileManager.default.homeDirectoryForCurrentUser.path),
+                   !entries.contains(".obsidian"), !entries.contains(".life-os.json") {
+                    throw self.error("Choose the personal vault folder inside this directory.")
+                }
                 if entries.allSatisfy({ $0 == ".DS_Store" }) || entries.contains(".life-os-creating") {
                     let initVault = Process()
                     initVault.executableURL = executable

@@ -23,6 +23,17 @@ class FolderWorkflow(unittest.TestCase):
             self.assertTrue((root/"AGENTS.md").is_file())
             self.assertFalse(any(n["kind"] == "skill" or n["id"] == "AGENTS.md" for n in data["nodes"]))
 
+    def test_other_vaults_and_development_files_are_outside_the_map(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root/"Keep.md").write_text("# Keep")
+            for child in ["project/.git", "journal/.obsidian", "node_modules/pkg", ".agents/skills"]:
+                dst = root/child
+                dst.mkdir(parents=True)
+                owner = dst.parent if child.endswith((".git", ".obsidian")) else dst
+                (owner/"Ignore.md").write_text("# Ignore")
+            self.assertEqual([n["id"] for n in scan(root)["nodes"]], ["Keep.md"])
+
     def test_external_folder_is_read_only_and_scoped(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

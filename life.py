@@ -47,8 +47,21 @@ def properties(text):
     return props, text[match.end():]
 
 
-def key_is_agent_context(relative):
-    return relative.name.casefold() in {"agents.md", "agents.override.md", "claude.md"}
+def vault_files(root):
+    """Stay within one vault and prune development trees before enumeration."""
+    for directory, folders, files in os.walk(root):
+        here = Path(directory)
+        folders[:] = [name for name in folders
+                      if not name.startswith(".") and name not in {"node_modules", "__pycache__"}
+                      and not (here/name).is_symlink()
+                      and not any((here/name/marker).exists() for marker in (".git", ".obsidian", ".life-os.json"))]
+        for name in files:
+            if name.startswith(".") or name.casefold() in {"agents.md", "agents.override.md", "claude.md"}:
+                continue
+            file = here/name
+            if file.suffix.lower() in MEDIA or file.suffix.lower() == ".md":
+                if not file.is_symlink() and file.is_file():
+                    yield file
 
 
 def scan(vault=VAULT):
@@ -57,10 +70,11 @@ def scan(vault=VAULT):
     nodes, tasks, issues, edges = [], [], [], set()
     titles = defaultdict(list)
     bodies = {}
-    for file in sorted(vault.rglob("*.md")):
-        relative = file.relative_to(vault)
-        if key_is_agent_context(relative) or any(part.startswith(".") for part in relative.parts) or not file.resolve().is_relative_to(vault):
+    files = sorted(vault_files(vault))
+    for file in files:
+        if file.suffix.lower() != ".md":
             continue
+        relative = file.relative_to(vault)
         key = relative.as_posix()
         try:
             props, body = properties(file.read_text(encoding="utf-8-sig"))
@@ -105,12 +119,10 @@ def scan(vault=VAULT):
     paths = {n["id"].casefold(): n["id"] for n in nodes}
     media_paths = {}
     media_names = defaultdict(list)
-    for file in vault.rglob("*"):
-        if file.suffix.lower() not in MEDIA or not file.is_file():
+    for file in files:
+        if file.suffix.lower() not in MEDIA:
             continue
         relative = file.relative_to(vault)
-        if any(p.startswith(".") for p in relative.parts) or not file.resolve().is_relative_to(vault):
-            continue
         name = relative.as_posix()
         media_paths[name.casefold()] = name
         media_names[file.name.casefold()].append(name)
